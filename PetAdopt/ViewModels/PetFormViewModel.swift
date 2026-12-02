@@ -8,6 +8,20 @@
 
 import SwiftUI
 import PhotosUI
+import CoreTransferable
+import UniformTypeIdentifiers
+
+/// Imagen recibida del PhotosPicker como archivo temporal.
+/// Se usa como alternativa cuando cargarla como Data falla.
+struct PickedImageFile: Transferable {
+    let data: Data
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .image) { received in
+            PickedImageFile(data: try Data(contentsOf: received.file))
+        }
+    }
+}
 
 final class PetFormViewModel: ObservableObject {
     // Campos del formulario
@@ -93,18 +107,34 @@ final class PetFormViewModel: ObservableObject {
         isProcessingPhoto = true
         defer { isProcessingPhoto = false }
 
-        do {
-            guard let data = try await item.loadTransferable(type: Data.self) else {
-                throw AppError.imageProcessingFailed
-            }
-            let base64 = await Task.detached(priority: .userInitiated) {
-                ImageProcessor.compressedBase64(from: data)
-            }.value
-            guard let base64 else { throw AppError.imageProcessingFailed }
-            photoBase64 = base64
-        } catch {
-            alert = .error(error)
+        guard let data = await loadImageData(from: item) else {
+            alert = .error(AppError.imageProcessingFailed)
+            return
         }
+
+        let base64 = await Task.detached(priority: .userInitiated) {
+            ImageProcessor.compressedBase64(from: data)
+        }.value
+
+        guard let base64 else {
+            alert = .error(AppError.imageProcessingFailed)
+            return
+        }
+        photoBase64 = base64
+    }
+
+    /// Obtiene los bytes de la imagen probando dos métodos:
+    /// 1) Como Data (el más directo).
+    /// 2) Como archivo (FileRepresentation). Evita el error
+    ///    "Cannot load representation of type public.jpeg" del simulador de iOS 16.
+    private func loadImageData(from item: PhotosPickerItem) async -> Data? {
+        if let data = try? await item.loadTransferable(type: Data.self) {
+            return data
+        }
+        if let file = try? await item.loadTransferable(type: PickedImageFile.self) {
+            return file.data
+        }
+        return nil
     }
 
     func removePhoto() {
