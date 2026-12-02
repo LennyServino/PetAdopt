@@ -49,6 +49,14 @@
 		AA1000000000000000000234 /* ManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000134 /* ManagementView.swift */; };
 		AA1000000000000000000235 /* PetFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000135 /* PetFormView.swift */; };
 		AA1000000000000000000236 /* FieldError.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000136 /* FieldError.swift */; };
+		AA1000000000000000000237 /* AdoptionRequestService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000137 /* AdoptionRequestService.swift */; };
+		AA1000000000000000000238 /* AdoptionFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000138 /* AdoptionFormViewModel.swift */; };
+		AA1000000000000000000239 /* RequestsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000139 /* RequestsViewModel.swift */; };
+		AA1000000000000000000240 /* RequestDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000140 /* RequestDetailViewModel.swift */; };
+		AA1000000000000000000241 /* AdoptionFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000141 /* AdoptionFormView.swift */; };
+		AA1000000000000000000242 /* RequestsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000142 /* RequestsView.swift */; };
+		AA1000000000000000000243 /* RequestDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000143 /* RequestDetailView.swift */; };
+		AA1000000000000000000260 /* RequestCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000160 /* RequestCardView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -93,6 +101,14 @@
 		AA1000000000000000000134 /* ManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagementView.swift; sourceTree = "<group>"; };
 		AA1000000000000000000135 /* PetFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetFormView.swift; sourceTree = "<group>"; };
 		AA1000000000000000000136 /* FieldError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldError.swift; sourceTree = "<group>"; };
+		AA1000000000000000000137 /* AdoptionRequestService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdoptionRequestService.swift; sourceTree = "<group>"; };
+		AA1000000000000000000138 /* AdoptionFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdoptionFormViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000139 /* RequestsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestsViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000140 /* RequestDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestDetailViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000141 /* AdoptionFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdoptionFormView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000142 /* RequestsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestsView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000143 /* RequestDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestDetailView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000160 /* RequestCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestCardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -166,6 +182,7 @@
 				AA1000000000000000000108 /* AuthService.swift */,
 				AA1000000000000000000109 /* UserService.swift */,
 				AA1000000000000000000121 /* PetService.swift */,
+				AA1000000000000000000137 /* AdoptionRequestService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -193,6 +210,9 @@
 				AA1000000000000000000125 /* PetDetailViewModel.swift */,
 				AA1000000000000000000132 /* ManagementViewModel.swift */,
 				AA1000000000000000000133 /* PetFormViewModel.swift */,
+				AA1000000000000000000138 /* AdoptionFormViewModel.swift */,
+				AA1000000000000000000139 /* RequestsViewModel.swift */,
+				AA1000000000000000000140 /* RequestDetailViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -204,6 +224,7 @@
 				AA1000000000000000000147 /* Main */,
 				AA1000000000000000000149 /* Home */,
 				AA1000000000000000000150 /* Pets */,
+				AA1000000000000000000151 /* Requests */,
 				AA1000000000000000000148 /* Components */,
 			);
 			path = Views;
@@ -257,6 +278,17 @@
 				AA1000000000000000000135 /* PetFormView.swift */,
 			);
 			path = Pets;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000151 /* Requests */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000141 /* AdoptionFormView.swift */,
+				AA1000000000000000000142 /* RequestsView.swift */,
+				AA1000000000000000000143 /* RequestDetailView.swift */,
+				AA1000000000000000000160 /* RequestCardView.swift */,
+			);
+			path = Requests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -376,6 +408,14 @@
 				AA1000000000000000000234 /* ManagementView.swift in Sources */,
 				AA1000000000000000000235 /* PetFormView.swift in Sources */,
 				AA1000000000000000000236 /* FieldError.swift in Sources */,
+				AA1000000000000000000237 /* AdoptionRequestService.swift in Sources */,
+				AA1000000000000000000238 /* AdoptionFormViewModel.swift in Sources */,
+				AA1000000000000000000239 /* RequestsViewModel.swift in Sources */,
+				AA1000000000000000000240 /* RequestDetailViewModel.swift in Sources */,
+				AA1000000000000000000241 /* AdoptionFormView.swift in Sources */,
+				AA1000000000000000000242 /* RequestsView.swift in Sources */,
+				AA1000000000000000000243 /* RequestDetailView.swift in Sources */,
+				AA1000000000000000000260 /* RequestCardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

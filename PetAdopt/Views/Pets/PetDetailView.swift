@@ -3,18 +3,24 @@
 //  PetAdopt
 //  Created by Lenny Servino on 10/09/1405 AP.
 //  Detalle de la mascota. Muestra acciones distintas según el rol:
-//  - Adoptante: botón "Solicitar adopción".
-//  - Rescatista dueño: gestión de la publicación.
+//  - Adoptante: botón "Solicitar adopción" o el estado de su solicitud.
+//  - Rescatista dueño: lista de interesados y gestión de la publicación.
 //
 
 import SwiftUI
+
+/// Hoja que se presenta desde el detalle (una sola a la vez).
+private enum DetailSheet: Identifiable {
+    case edit, adopt
+    var id: Self { self }
+}
 
 struct PetDetailView: View {
     let user: AppUser
     @StateObject private var viewModel: PetDetailViewModel
     @Environment(\.dismiss) private var dismiss
-    @State private var showComingSoon = false
-    @State private var showEditForm = false
+    @State private var activeSheet: DetailSheet?
+    @State private var requestJustSent = false
 
     init(pet: Pet, user: AppUser) {
         self.user = user
@@ -46,18 +52,35 @@ struct PetDetailView: View {
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 if isOwner {
-                    Button("Editar") { showEditForm = true }
+                    Button("Editar") { activeSheet = .edit }
                 }
             }
         }
-        .sheet(isPresented: $showEditForm) {
-            PetFormView(rescuer: user, pet: pet)
+        .sheet(item: $activeSheet, onDismiss: showSubmittedAlertIfNeeded) { sheet in
+            switch sheet {
+            case .edit:
+                PetFormView(rescuer: user, pet: pet)
+            case .adopt:
+                AdoptionFormView(pet: pet, user: user) {
+                    requestJustSent = true
+                }
+            }
         }
-        .onAppear { viewModel.start() }
+        .onAppear { viewModel.start(for: user) }
         .onChange(of: viewModel.wasDeleted) { deleted in
             if deleted { dismiss() }
         }
         .appAlert($viewModel.alert)
+    }
+
+    /// Se ejecuta cuando la hoja termina de cerrarse.
+    private func showSubmittedAlertIfNeeded() {
+        guard requestJustSent else { return }
+        requestJustSent = false
+        viewModel.alert = .success(
+            "Tu solicitud fue enviada. Aquí verás cuando el rescatista la revise.",
+            title: "¡Solicitud enviada!"
+        )
     }
 
     // MARK: - Secciones
@@ -137,28 +160,53 @@ struct PetDetailView: View {
     /// Rescatista dueño de la publicación.
     private var ownerSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Gestión de la publicación")
+            Text("Interesados (\(viewModel.interestedRequests.count))")
                 .font(.title3.bold())
 
-            Label("\(pet.applicants.count) solicitud(es) de adopción recibidas",
-                  systemImage: "person.2.fill")
-                .foregroundColor(.secondary)
+            interestedList
 
-            PrimaryButton(
-                title: pet.status == .available ? "Marcar como adoptado" : "Volver a publicar como disponible",
-                systemImage: pet.status == .available ? "checkmark.circle.fill" : "arrow.uturn.backward.circle.fill",
-                isLoading: viewModel.isProcessing,
-                color: pet.status == .available ? .green : Theme.primary
-            ) {
-                Task { await viewModel.toggleStatus() }
+            statusButton
+                .padding(.top, 4)
+        }
+    }
+
+    @ViewBuilder
+    private var interestedList: some View {
+        if viewModel.interestedRequests.isEmpty {
+            Text("Aún no hay solicitudes para esta mascota.")
+                .foregroundColor(.secondary)
+        } else {
+            ForEach(viewModel.interestedRequests) { request in
+                NavigationLink {
+                    RequestDetailView(request: request, user: user)
+                } label: {
+                    InterestedRow(request: request)
+                }
+                .buttonStyle(.plain)
             }
+        }
+    }
+
+    private var statusButton: some View {
+        let isAvailable = pet.status == .available
+        let title = isAvailable ? "Marcar como adoptado" : "Volver a publicar como disponible"
+        let icon = isAvailable ? "checkmark.circle.fill" : "arrow.uturn.backward.circle.fill"
+        let color: Color = isAvailable ? .green : Theme.primary
+
+        return PrimaryButton(title: title,
+                             systemImage: icon,
+                             isLoading: viewModel.isProcessing,
+                             color: color) {
+            Task { await viewModel.toggleStatus() }
         }
     }
 
     /// Adoptante.
     @ViewBuilder
     private var adopterSection: some View {
-        if pet.status == .adopted {
+        if let request = viewModel.myRequest {
+            MyRequestCard(request: request)
+        } else if pet.status == .adopted {
             Label("Esta mascota ya encontró un hogar 💙", systemImage: "heart.fill")
                 .foregroundColor(Theme.primary)
                 .frame(maxWidth: .infinity)
@@ -166,14 +214,76 @@ struct PetDetailView: View {
                 .cardStyle()
         } else {
             PrimaryButton(title: "Solicitar adopción", systemImage: "heart.fill") {
-                showComingSoon = true
-            }
-            .alert("Próximamente", isPresented: $showComingSoon) {
-                Button("Aceptar", role: .cancel) {}
-            } message: {
-                Text("El formulario de adopción se agrega en la Fase 5.")
+                activeSheet = .adopt
             }
         }
+    }
+}
+
+// MARK: - Solicitudes
+
+/// Fila de un interesado (vista del rescatista dueño).
+private struct InterestedRow: View {
+    let request: AdoptionRequest
+
+    private var initials: String {
+        let first = request.firstName.first.map(String.init) ?? ""
+        let last = request.lastName.first.map(String.init) ?? ""
+        return (first + last).uppercased()
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(initials)
+                .font(.subheadline.bold())
+                .foregroundColor(.white)
+                .frame(width: 40, height: 40)
+                .background(Circle().fill(Theme.primary))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(request.fullName)
+                    .font(.headline)
+                Text(request.createdAt.formatted(date: .abbreviated, time: .omitted))
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+
+            Spacer()
+
+            RequestStatusBadge(status: request.status)
+
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundColor(.secondary)
+        }
+        .padding(12)
+        .cardStyle()
+    }
+}
+
+/// Estado de la solicitud del adoptante para esta mascota.
+private struct MyRequestCard: View {
+    let request: AdoptionRequest
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Tu solicitud")
+                    .font(.headline)
+                Spacer()
+                RequestStatusBadge(status: request.status)
+            }
+            Text(request.status.adopterMessage)
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Enviada el \(request.createdAt.formatted(date: .abbreviated, time: .omitted))")
+                .font(.caption)
+                .foregroundColor(.secondary)
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
     }
 }
 

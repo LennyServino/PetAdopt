@@ -4,9 +4,9 @@
 //  Created by Lenny Servino on 10/09/1405 AP.
 //  Contenedor principal una vez iniciada la sesión.
 //  Las pestañas dependen del rol:
-//  - Rescatista: Inicio, Gestión, Cuenta.
-//  - Adoptante: Inicio, Cuenta.
-//  En las siguientes fases se agregan Solicitudes y Perfil.
+//  - Rescatista: Inicio, Gestión, Solicitudes, Cuenta.
+//  - Adoptante: Inicio, Mis solicitudes, Cuenta.
+//  En la Fase 6, Cuenta se reemplaza por Perfil.
 //
 
 import SwiftUI
@@ -27,6 +27,12 @@ struct MainTabView: View {
             if user.isRescuer {
                 ManagementView(user: user)
                     .tabItem { Label("Gestión", systemImage: "square.grid.2x2.fill") }
+
+                RequestsView(user: user)
+                    .tabItem { Label("Solicitudes", systemImage: "tray.full.fill") }
+            } else {
+                RequestsView(user: user)
+                    .tabItem { Label("Mis solicitudes", systemImage: "doc.text.fill") }
             }
 
             accountTab
