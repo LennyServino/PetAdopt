@@ -73,6 +73,10 @@ final class SessionViewModel: ObservableObject {
     }
 
     func signOut() {
+        // Se detiene el listener ANTES de cerrar sesión: sin token, las reglas
+        // de Firestore lo rechazarían y se mostraría un error de permisos.
+        profileListener?.remove()
+        profileListener = nil
         do {
             try authService.signOut()
         } catch {

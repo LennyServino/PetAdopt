@@ -18,6 +18,8 @@ final class AuthService {
 
     var currentUserId: String? { auth.currentUser?.uid }
 
+    var isSignedIn: Bool { auth.currentUser != nil }
+
     /// Notifica cada vez que el usuario inicia o cierra sesión.
     /// Entrega el UID o nil si no hay sesión.
     func addStateListener(_ handler: @escaping (String?) -> Void) -> AuthStateDidChangeListenerHandle {

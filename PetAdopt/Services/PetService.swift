@@ -23,6 +23,8 @@ final class PetService {
     func listenAvailablePets(onChange: @escaping (Result<[Pet], Error>) -> Void) -> ListenerRegistration {
         pets.whereField("status", isEqualTo: PetStatus.available.rawValue)
             .addSnapshotListener { snapshot, error in
+                // Error esperado al cerrar sesión: no se muestra.
+                if error != nil && !AuthService.shared.isSignedIn { return }
                 onChange(Self.mapPets(snapshot: snapshot, error: error))
             }
     }
@@ -31,7 +33,8 @@ final class PetService {
     func listenPet(id: String, onChange: @escaping (Result<Pet?, Error>) -> Void) -> ListenerRegistration {
         pets.document(id).addSnapshotListener { snapshot, error in
             if let error {
-                onChange(.failure(error))
+                // Error esperado al cerrar sesión: no se muestra.
+                if AuthService.shared.isSignedIn { onChange(.failure(error)) }
                 return
             }
             guard let snapshot, snapshot.exists, let data = snapshot.data() else {

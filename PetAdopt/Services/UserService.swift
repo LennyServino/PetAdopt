@@ -35,7 +35,9 @@ final class UserService {
                     onChange: @escaping (Result<AppUser?, Error>) -> Void) -> ListenerRegistration {
         users.document(id).addSnapshotListener { snapshot, error in
             if let error {
-                onChange(.failure(error))
+                // Al cerrar sesión, Firestore rechaza los listeners activos.
+                // Ese error es esperado y no se muestra al usuario.
+                if AuthService.shared.isSignedIn { onChange(.failure(error)) }
                 return
             }
             guard let snapshot, snapshot.exists, let data = snapshot.data() else {
