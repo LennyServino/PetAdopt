@@ -21,12 +21,27 @@ final class UserService {
         try await users.document(user.id).setData(user.firestoreData)
     }
 
-    func updateProfile(userId: String, name: String, phone: String, address: String) async throws {
-        try await users.document(userId).updateData([
-            "name": name,
-            "phone": phone,
-            "address": address
-        ])
+    /// Actualiza el perfil. Si es rescatista y cambió su nombre, también
+    /// actualiza `rescuerName` (dato desnormalizado) en todas sus mascotas.
+    /// Todo en un batch para que los datos queden consistentes.
+    func updateProfile(_ user: AppUser, nameChanged: Bool) async throws {
+        let batch = db.batch()
+        batch.updateData([
+            "name": user.name,
+            "phone": user.phone,
+            "address": user.address
+        ], forDocument: users.document(user.id))
+
+        if user.isRescuer && nameChanged {
+            let pets = try await db.collection(FirestoreCollection.pets)
+                .whereField("rescuerId", isEqualTo: user.id)
+                .getDocuments()
+            for pet in pets.documents {
+                batch.updateData(["rescuerName": user.name], forDocument: pet.reference)
+            }
+        }
+
+        try await batch.commit()
     }
 
     /// Escucha el perfil en tiempo real. Entrega nil si el documento aún no existe

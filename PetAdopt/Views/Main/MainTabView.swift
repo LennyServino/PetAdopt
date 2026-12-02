@@ -4,16 +4,14 @@
 //  Created by Lenny Servino on 10/09/1405 AP.
 //  Contenedor principal una vez iniciada la sesión.
 //  Las pestañas dependen del rol:
-//  - Rescatista: Inicio, Gestión, Solicitudes, Cuenta.
-//  - Adoptante: Inicio, Mis solicitudes, Cuenta.
-//  En la Fase 6, Cuenta se reemplaza por Perfil.
+//  - Rescatista: Inicio, Gestión, Solicitudes, Perfil.
+//  - Adoptante: Inicio, Mis solicitudes, Perfil.
 //
 
 import SwiftUI
 
 struct MainTabView: View {
     let user: AppUser
-    @EnvironmentObject private var session: SessionViewModel
 
     init(user: AppUser) {
         self.user = user
@@ -35,45 +33,9 @@ struct MainTabView: View {
                     .tabItem { Label("Mis solicitudes", systemImage: "doc.text.fill") }
             }
 
-            accountTab
-                .tabItem { Label("Cuenta", systemImage: "person.crop.circle.fill") }
+            ProfileView(user: user)
+                .tabItem { Label("Perfil", systemImage: "person.crop.circle.fill") }
         }
         .tint(Theme.primary)
-    }
-
-    /// Temporal: se reemplaza por ProfileView en la Fase 6.
-    private var accountTab: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Text(user.initials)
-                    .font(.largeTitle.bold())
-                    .foregroundColor(.white)
-                    .frame(width: 96, height: 96)
-                    .background(Circle().fill(Theme.headerGradient))
-
-                VStack(spacing: 6) {
-                    Text(user.name)
-                        .font(.title2.bold())
-                    Text(user.email)
-                        .foregroundColor(.secondary)
-                    Label(user.role.displayName, systemImage: user.role.systemImage)
-                        .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Theme.primary.opacity(0.15))
-                        .foregroundColor(Theme.primary)
-                        .clipShape(Capsule())
-                }
-
-                Button(role: .destructive) {
-                    session.signOut()
-                } label: {
-                    Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
-                }
-                .buttonStyle(.bordered)
-            }
-            .padding()
-            .navigationTitle("Cuenta")
-        }
     }
 }

@@ -57,6 +57,8 @@
 		AA1000000000000000000242 /* RequestsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000142 /* RequestsView.swift */; };
 		AA1000000000000000000243 /* RequestDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000143 /* RequestDetailView.swift */; };
 		AA1000000000000000000260 /* RequestCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000160 /* RequestCardView.swift */; };
+		AA1000000000000000000261 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000161 /* ProfileViewModel.swift */; };
+		AA1000000000000000000262 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000162 /* ProfileView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -109,6 +111,8 @@
 		AA1000000000000000000142 /* RequestsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestsView.swift; sourceTree = "<group>"; };
 		AA1000000000000000000143 /* RequestDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestDetailView.swift; sourceTree = "<group>"; };
 		AA1000000000000000000160 /* RequestCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestCardView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000161 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000162 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -213,6 +217,7 @@
 				AA1000000000000000000138 /* AdoptionFormViewModel.swift */,
 				AA1000000000000000000139 /* RequestsViewModel.swift */,
 				AA1000000000000000000140 /* RequestDetailViewModel.swift */,
+				AA1000000000000000000161 /* ProfileViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -225,6 +230,7 @@
 				AA1000000000000000000149 /* Home */,
 				AA1000000000000000000150 /* Pets */,
 				AA1000000000000000000151 /* Requests */,
+				AA1000000000000000000152 /* Profile */,
 				AA1000000000000000000148 /* Components */,
 			);
 			path = Views;
@@ -289,6 +295,14 @@
 				AA1000000000000000000160 /* RequestCardView.swift */,
 			);
 			path = Requests;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000152 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000162 /* ProfileView.swift */,
+			);
+			path = Profile;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -416,6 +430,8 @@
 				AA1000000000000000000242 /* RequestsView.swift in Sources */,
 				AA1000000000000000000243 /* RequestDetailView.swift in Sources */,
 				AA1000000000000000000260 /* RequestCardView.swift in Sources */,
+				AA1000000000000000000261 /* ProfileViewModel.swift in Sources */,
+				AA1000000000000000000262 /* ProfileView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
