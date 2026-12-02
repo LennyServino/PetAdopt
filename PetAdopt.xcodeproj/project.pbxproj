@@ -20,6 +20,19 @@
 		AA1000000000000000000027 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000007 /* GoogleService-Info.plist */; };
 		AA1000000000000000000054 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000000000000000000052 /* FirebaseAuth */; };
 		AA1000000000000000000055 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000000000000000000053 /* FirebaseFirestore */; };
+		AA1000000000000000000208 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000108 /* AuthService.swift */; };
+		AA1000000000000000000209 /* UserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000109 /* UserService.swift */; };
+		AA1000000000000000000210 /* ErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000110 /* ErrorMapper.swift */; };
+		AA1000000000000000000211 /* AlertItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000111 /* AlertItem.swift */; };
+		AA1000000000000000000212 /* SessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000112 /* SessionViewModel.swift */; };
+		AA1000000000000000000213 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000113 /* LoginViewModel.swift */; };
+		AA1000000000000000000214 /* RegisterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000114 /* RegisterViewModel.swift */; };
+		AA1000000000000000000215 /* FormTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000115 /* FormTextField.swift */; };
+		AA1000000000000000000216 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000116 /* PrimaryButton.swift */; };
+		AA1000000000000000000217 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000117 /* SplashView.swift */; };
+		AA1000000000000000000218 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000118 /* LoginView.swift */; };
+		AA1000000000000000000219 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000119 /* RegisterView.swift */; };
+		AA1000000000000000000220 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000120 /* MainTabView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +48,19 @@
 		AA1000000000000000000005 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		AA1000000000000000000006 /* Validator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validator.swift; sourceTree = "<group>"; };
 		AA1000000000000000000007 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		AA1000000000000000000108 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		AA1000000000000000000109 /* UserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserService.swift; sourceTree = "<group>"; };
+		AA1000000000000000000110 /* ErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorMapper.swift; sourceTree = "<group>"; };
+		AA1000000000000000000111 /* AlertItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertItem.swift; sourceTree = "<group>"; };
+		AA1000000000000000000112 /* SessionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000113 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000114 /* RegisterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000115 /* FormTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormTextField.swift; sourceTree = "<group>"; };
+		AA1000000000000000000116 /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		AA1000000000000000000117 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000118 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000119 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000120 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +100,8 @@
 				AA1000000000000000000041 /* Models */,
 				AA1000000000000000000042 /* Services */,
 				AA1000000000000000000043 /* Utils */,
+				AA1000000000000000000144 /* ViewModels */,
+				AA1000000000000000000145 /* Views */,
 				AA1000000000000000000007 /* GoogleService-Info.plist */,
 				321C32C930BFCAD900098EEF /* Assets.xcassets */,
 				321C32CB30BFCAD900098EEF /* Preview Content */,
@@ -103,6 +131,8 @@
 			isa = PBXGroup;
 			children = (
 				AA1000000000000000000004 /* FirestoreCollection.swift */,
+				AA1000000000000000000108 /* AuthService.swift */,
+				AA1000000000000000000109 /* UserService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -112,8 +142,57 @@
 			children = (
 				AA1000000000000000000005 /* Theme.swift */,
 				AA1000000000000000000006 /* Validator.swift */,
+				AA1000000000000000000110 /* ErrorMapper.swift */,
+				AA1000000000000000000111 /* AlertItem.swift */,
 			);
 			path = Utils;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000144 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000112 /* SessionViewModel.swift */,
+				AA1000000000000000000113 /* LoginViewModel.swift */,
+				AA1000000000000000000114 /* RegisterViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000145 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000146 /* Auth */,
+				AA1000000000000000000147 /* Main */,
+				AA1000000000000000000148 /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000146 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000117 /* SplashView.swift */,
+				AA1000000000000000000118 /* LoginView.swift */,
+				AA1000000000000000000119 /* RegisterView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000147 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000120 /* MainTabView.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000148 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000115 /* FormTextField.swift */,
+				AA1000000000000000000116 /* PrimaryButton.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -204,6 +283,19 @@
 				AA1000000000000000000024 /* FirestoreCollection.swift in Sources */,
 				AA1000000000000000000025 /* Theme.swift in Sources */,
 				AA1000000000000000000026 /* Validator.swift in Sources */,
+				AA1000000000000000000208 /* AuthService.swift in Sources */,
+				AA1000000000000000000209 /* UserService.swift in Sources */,
+				AA1000000000000000000210 /* ErrorMapper.swift in Sources */,
+				AA1000000000000000000211 /* AlertItem.swift in Sources */,
+				AA1000000000000000000212 /* SessionViewModel.swift in Sources */,
+				AA1000000000000000000213 /* LoginViewModel.swift in Sources */,
+				AA1000000000000000000214 /* RegisterViewModel.swift in Sources */,
+				AA1000000000000000000215 /* FormTextField.swift in Sources */,
+				AA1000000000000000000216 /* PrimaryButton.swift in Sources */,
+				AA1000000000000000000217 /* SplashView.swift in Sources */,
+				AA1000000000000000000218 /* LoginView.swift in Sources */,
+				AA1000000000000000000219 /* RegisterView.swift in Sources */,
+				AA1000000000000000000220 /* MainTabView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
