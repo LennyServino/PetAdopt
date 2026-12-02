@@ -114,89 +114,104 @@ struct ManagementView: View {
         .padding(.vertical, 4)
     }
 
+    // Dividido en partes pequeñas: para evitar errores de compilacion
+
     @ViewBuilder
     private var petRows: some View {
         if viewModel.isLoading && viewModel.pets.isEmpty {
-            HStack {
-                Spacer()
-                ProgressView("Cargando...")
-                Spacer()
-            }
-            .padding()
+            loadingRow
         } else if viewModel.filteredPets.isEmpty {
-            if viewModel.filter == .available {
-                VStack(spacing: 12) {
-                    EmptyStateView(systemImage: "plus.circle",
-                                   title: "Sin mascotas disponibles",
-                                   message: "Publica una mascota para que los adoptantes puedan verla.")
-                    Button {
-                        activeSheet = .create
-                    } label: {
-                        Label("Publicar mascota", systemImage: "plus")
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .padding(.bottom, 12)
-                }
-            } else {
-                EmptyStateView(systemImage: "heart",
-                               title: "Aún no hay adopciones",
-                               message: "Aquí aparecerán las mascotas que encuentren un hogar.")
-            }
+            emptyRow
         } else {
             ForEach(viewModel.filteredPets) { pet in
-                NavigationLink {
-                    PetDetailView(pet: pet, user: user)
-                } label: {
-                    ManagementPetRow(pet: pet, isProcessing: viewModel.processingPetId == pet.id)
-                }
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button {
-                        petToDelete = pet
-                    } label: {
-                        Label("Eliminar", systemImage: "trash")
-                    }
-                    .tint(.red)
-
-                    Button {
-                        activeSheet = .edit(pet)
-                    } label: {
-                        Label("Editar", systemImage: "pencil")
-                    }
-                    .tint(Theme.primary)
-                }
-                .swipeActions(edge: .leading) {
-                    Button {
-                        Task { await viewModel.toggleStatus(pet) }
-                    } label: {
-                        statusActionLabel(for: pet)
-                    }
-                    .tint(pet.status == .available ? .green : .orange)
-                }
-                .contextMenu {
-                    Button {
-                        activeSheet = .edit(pet)
-                    } label: {
-                        Label("Editar", systemImage: "pencil")
-                    }
-                    Button {
-                        Task { await viewModel.toggleStatus(pet) }
-                    } label: {
-                        statusActionLabel(for: pet)
-                    }
-                    Button(role: .destructive) {
-                        petToDelete = pet
-                    } label: {
-                        Label("Eliminar", systemImage: "trash")
-                    }
-                }
+                petRow(for: pet)
             }
         }
     }
 
-    private func statusActionLabel(for pet: Pet) -> some View {
-        pet.status == .available
-            ? Label("Marcar adoptado", systemImage: "checkmark.circle")
-            : Label("Marcar disponible", systemImage: "arrow.uturn.backward")
+    private var loadingRow: some View {
+        HStack {
+            Spacer()
+            ProgressView("Cargando...")
+            Spacer()
+        }
+        .padding()
+    }
+
+    @ViewBuilder
+    private var emptyRow: some View {
+        if viewModel.filter == .available {
+            VStack(spacing: 12) {
+                EmptyStateView(systemImage: "plus.circle",
+                               title: "Sin mascotas disponibles",
+                               message: "Publica una mascota para que los adoptantes puedan verla.")
+                Button {
+                    activeSheet = .create
+                } label: {
+                    Label("Publicar mascota", systemImage: "plus")
+                }
+                .buttonStyle(.borderedProminent)
+                .padding(.bottom, 12)
+            }
+        } else {
+            EmptyStateView(systemImage: "heart",
+                           title: "Aún no hay adopciones",
+                           message: "Aquí aparecerán las mascotas que encuentren un hogar.")
+        }
+    }
+
+    private func petRow(for pet: Pet) -> some View {
+        NavigationLink {
+            PetDetailView(pet: pet, user: user)
+        } label: {
+            ManagementPetRow(pet: pet, isProcessing: viewModel.processingPetId == pet.id)
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            deleteButton(for: pet)
+            editButton(for: pet)
+        }
+        .swipeActions(edge: .leading) {
+            statusButton(for: pet)
+        }
+        .contextMenu {
+            editButton(for: pet)
+            statusButton(for: pet)
+            deleteButton(for: pet)
+        }
+    }
+
+    // MARK: - Acciones de cada fila
+
+    private func editButton(for pet: Pet) -> some View {
+        Button {
+            activeSheet = .edit(pet)
+        } label: {
+            Label("Editar", systemImage: "pencil")
+        }
+        .tint(Theme.primary)
+    }
+
+    private func deleteButton(for pet: Pet) -> some View {
+        Button {
+            petToDelete = pet
+        } label: {
+            Label("Eliminar", systemImage: "trash")
+        }
+        .tint(Color.red)
+    }
+
+    private func statusButton(for pet: Pet) -> some View {
+        let isAvailable = pet.status == .available
+        let title = isAvailable ? "Marcar adoptado" : "Marcar disponible"
+        let icon = isAvailable ? "checkmark.circle" : "arrow.uturn.backward"
+        let color: Color = isAvailable ? .green : .orange
+
+        return Button {
+            Task { await viewModel.toggleStatus(pet) }
+        } label: {
+            Label(title, systemImage: icon)
+        }
+        .tint(color)
     }
 }
 
