@@ -93,7 +93,7 @@ struct HomeView: View {
                     systemImage: "pawprint",
                     title: "Aún no hay mascotas",
                     message: user.isRescuer
-                        ? "Publica la primera mascota en adopción."
+                        ? "Publica la primera mascota desde la pestaña Gestión, o carga mascotas de ejemplo."
                         : "Vuelve pronto: los rescatistas publicarán nuevas mascotas."
                 )
 

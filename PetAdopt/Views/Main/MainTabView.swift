@@ -3,8 +3,10 @@
 //  PetAdopt
 //  Created by Lenny Servino on 10/09/1405 AP.
 //  Contenedor principal una vez iniciada la sesión.
-//  Fase 3: Inicio (catálogo) + pestaña temporal de cuenta.
-//  En las siguientes fases se agregan Gestión, Solicitudes y Perfil.
+//  Las pestañas dependen del rol:
+//  - Rescatista: Inicio, Gestión, Cuenta.
+//  - Adoptante: Inicio, Cuenta.
+//  En las siguientes fases se agregan Solicitudes y Perfil.
 //
 
 import SwiftUI
@@ -21,6 +23,11 @@ struct MainTabView: View {
         TabView {
             HomeView(user: user)
                 .tabItem { Label("Inicio", systemImage: "house.fill") }
+
+            if user.isRescuer {
+                ManagementView(user: user)
+                    .tabItem { Label("Gestión", systemImage: "square.grid.2x2.fill") }
+            }
 
             accountTab
                 .tabItem { Label("Cuenta", systemImage: "person.crop.circle.fill") }

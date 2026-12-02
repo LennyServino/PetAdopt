@@ -44,6 +44,11 @@
 		AA1000000000000000000229 /* PetImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000129 /* PetImageView.swift */; };
 		AA1000000000000000000230 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000130 /* EmptyStateView.swift */; };
 		AA1000000000000000000231 /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000131 /* StatusBadge.swift */; };
+		AA1000000000000000000232 /* ManagementViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000132 /* ManagementViewModel.swift */; };
+		AA1000000000000000000233 /* PetFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000133 /* PetFormViewModel.swift */; };
+		AA1000000000000000000234 /* ManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000134 /* ManagementView.swift */; };
+		AA1000000000000000000235 /* PetFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000135 /* PetFormView.swift */; };
+		AA1000000000000000000236 /* FieldError.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000136 /* FieldError.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -83,6 +88,11 @@
 		AA1000000000000000000129 /* PetImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetImageView.swift; sourceTree = "<group>"; };
 		AA1000000000000000000130 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 		AA1000000000000000000131 /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
+		AA1000000000000000000132 /* ManagementViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagementViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000133 /* PetFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetFormViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000134 /* ManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagementView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000135 /* PetFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetFormView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000136 /* FieldError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldError.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -181,6 +191,8 @@
 				AA1000000000000000000114 /* RegisterViewModel.swift */,
 				AA1000000000000000000124 /* HomeViewModel.swift */,
 				AA1000000000000000000125 /* PetDetailViewModel.swift */,
+				AA1000000000000000000132 /* ManagementViewModel.swift */,
+				AA1000000000000000000133 /* PetFormViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -223,6 +235,7 @@
 				AA1000000000000000000129 /* PetImageView.swift */,
 				AA1000000000000000000130 /* EmptyStateView.swift */,
 				AA1000000000000000000131 /* StatusBadge.swift */,
+				AA1000000000000000000136 /* FieldError.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -240,6 +253,8 @@
 			isa = PBXGroup;
 			children = (
 				AA1000000000000000000128 /* PetDetailView.swift */,
+				AA1000000000000000000134 /* ManagementView.swift */,
+				AA1000000000000000000135 /* PetFormView.swift */,
 			);
 			path = Pets;
 			sourceTree = "<group>";
@@ -356,6 +371,11 @@
 				AA1000000000000000000229 /* PetImageView.swift in Sources */,
 				AA1000000000000000000230 /* EmptyStateView.swift in Sources */,
 				AA1000000000000000000231 /* StatusBadge.swift in Sources */,
+				AA1000000000000000000232 /* ManagementViewModel.swift in Sources */,
+				AA1000000000000000000233 /* PetFormViewModel.swift in Sources */,
+				AA1000000000000000000234 /* ManagementView.swift in Sources */,
+				AA1000000000000000000235 /* PetFormView.swift in Sources */,
+				AA1000000000000000000236 /* FieldError.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

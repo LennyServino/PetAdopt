@@ -14,6 +14,7 @@ struct PetDetailView: View {
     @StateObject private var viewModel: PetDetailViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var showComingSoon = false
+    @State private var showEditForm = false
 
     init(pet: Pet, user: AppUser) {
         self.user = user
@@ -42,6 +43,16 @@ struct PetDetailView: View {
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle(pet.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if isOwner {
+                    Button("Editar") { showEditForm = true }
+                }
+            }
+        }
+        .sheet(isPresented: $showEditForm) {
+            PetFormView(rescuer: user, pet: pet)
+        }
         .onAppear { viewModel.start() }
         .onChange(of: viewModel.wasDeleted) { deleted in
             if deleted { dismiss() }
