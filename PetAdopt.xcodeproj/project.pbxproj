@@ -167,6 +167,7 @@
 			mainGroup = 321C32B930BFCAD800098EEF;
 			packageReferences = (
 				AA1000000000000000000051 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				AA1000000000000000000056 /* XCRemoteSwiftPackageReference "nanopb" */,
 			);
 			productRefGroup = 321C32C330BFCAD800098EEF /* Products */;
 			projectDirPath = "";
@@ -409,6 +410,14 @@
 			requirement = {
 				kind = exactVersion;
 				version = 10.24.0;
+			};
+		};
+		AA1000000000000000000056 /* XCRemoteSwiftPackageReference "nanopb" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/nanopb.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 2.30909.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
