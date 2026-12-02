@@ -1,10 +1,10 @@
 //
 //  MainTabView.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Contenedor principal una vez iniciada la sesión.
-//  Fase 2: pestaña temporal con los datos del usuario y cierre de sesión.
-//  En las siguientes fases se agregan Inicio, Gestión, Solicitudes y Perfil.
+//  Fase 3: Inicio (catálogo) + pestaña temporal de cuenta.
+//  En las siguientes fases se agregan Gestión, Solicitudes y Perfil.
 //
 
 import SwiftUI
@@ -19,44 +19,48 @@ struct MainTabView: View {
 
     var body: some View {
         TabView {
-            NavigationStack {
-                VStack(spacing: 20) {
-                    Text(user.initials)
-                        .font(.largeTitle.bold())
-                        .foregroundColor(.white)
-                        .frame(width: 96, height: 96)
-                        .background(Circle().fill(Theme.headerGradient))
+            HomeView(user: user)
+                .tabItem { Label("Inicio", systemImage: "house.fill") }
 
-                    VStack(spacing: 6) {
-                        Text("Hola, \(user.firstName) 👋")
-                            .font(.title2.bold())
-                        Text(user.email)
-                            .foregroundColor(.secondary)
-                        Label(user.role.displayName, systemImage: user.role.systemImage)
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Theme.primary.opacity(0.15))
-                            .foregroundColor(Theme.primary)
-                            .clipShape(Capsule())
-                    }
-
-                    Text("El catálogo de mascotas llegará en la Fase 3.")
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-
-                    Button(role: .destructive) {
-                        session.signOut()
-                    } label: {
-                        Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
-                    }
-                    .buttonStyle(.bordered)
-                }
-                .padding()
-                .navigationTitle("Inicio")
-            }
-            .tabItem { Label("Inicio", systemImage: "house.fill") }
+            accountTab
+                .tabItem { Label("Cuenta", systemImage: "person.crop.circle.fill") }
         }
         .tint(Theme.primary)
+    }
+
+    /// Temporal: se reemplaza por ProfileView en la Fase 6.
+    private var accountTab: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                Text(user.initials)
+                    .font(.largeTitle.bold())
+                    .foregroundColor(.white)
+                    .frame(width: 96, height: 96)
+                    .background(Circle().fill(Theme.headerGradient))
+
+                VStack(spacing: 6) {
+                    Text(user.name)
+                        .font(.title2.bold())
+                    Text(user.email)
+                        .foregroundColor(.secondary)
+                    Label(user.role.displayName, systemImage: user.role.systemImage)
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Theme.primary.opacity(0.15))
+                        .foregroundColor(Theme.primary)
+                        .clipShape(Capsule())
+                }
+
+                Button(role: .destructive) {
+                    session.signOut()
+                } label: {
+                    Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
+                }
+                .buttonStyle(.bordered)
+            }
+            .padding()
+            .navigationTitle("Cuenta")
+        }
     }
 }
