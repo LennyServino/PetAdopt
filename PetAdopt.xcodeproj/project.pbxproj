@@ -1,0 +1,430 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		321C32C630BFCAD800098EEF /* PetAdoptApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321C32C530BFCAD800098EEF /* PetAdoptApp.swift */; };
+		321C32C830BFCAD800098EEF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321C32C730BFCAD800098EEF /* ContentView.swift */; };
+		321C32CA30BFCAD900098EEF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 321C32C930BFCAD900098EEF /* Assets.xcassets */; };
+		321C32CD30BFCAD900098EEF /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 321C32CC30BFCAD900098EEF /* Preview Assets.xcassets */; };
+		AA1000000000000000000021 /* AppUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000001 /* AppUser.swift */; };
+		AA1000000000000000000022 /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000002 /* Pet.swift */; };
+		AA1000000000000000000023 /* AdoptionRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000003 /* AdoptionRequest.swift */; };
+		AA1000000000000000000024 /* FirestoreCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000004 /* FirestoreCollection.swift */; };
+		AA1000000000000000000025 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000005 /* Theme.swift */; };
+		AA1000000000000000000026 /* Validator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000006 /* Validator.swift */; };
+		AA1000000000000000000027 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000007 /* GoogleService-Info.plist */; };
+		AA1000000000000000000054 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000000000000000000052 /* FirebaseAuth */; };
+		AA1000000000000000000055 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000000000000000000053 /* FirebaseFirestore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		321C32C230BFCAD800098EEF /* PetAdopt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PetAdopt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		321C32C530BFCAD800098EEF /* PetAdoptApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetAdoptApp.swift; sourceTree = "<group>"; };
+		321C32C730BFCAD800098EEF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		321C32C930BFCAD900098EEF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		321C32CC30BFCAD900098EEF /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		AA1000000000000000000001 /* AppUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUser.swift; sourceTree = "<group>"; };
+		AA1000000000000000000002 /* Pet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pet.swift; sourceTree = "<group>"; };
+		AA1000000000000000000003 /* AdoptionRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdoptionRequest.swift; sourceTree = "<group>"; };
+		AA1000000000000000000004 /* FirestoreCollection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreCollection.swift; sourceTree = "<group>"; };
+		AA1000000000000000000005 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		AA1000000000000000000006 /* Validator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validator.swift; sourceTree = "<group>"; };
+		AA1000000000000000000007 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		321C32BF30BFCAD800098EEF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1000000000000000000054 /* FirebaseAuth in Frameworks */,
+				AA1000000000000000000055 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		321C32B930BFCAD800098EEF = {
+			isa = PBXGroup;
+			children = (
+				321C32C430BFCAD800098EEF /* PetAdopt */,
+				321C32C330BFCAD800098EEF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		321C32C330BFCAD800098EEF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				321C32C230BFCAD800098EEF /* PetAdopt.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		321C32C430BFCAD800098EEF /* PetAdopt */ = {
+			isa = PBXGroup;
+			children = (
+				321C32C530BFCAD800098EEF /* PetAdoptApp.swift */,
+				321C32C730BFCAD800098EEF /* ContentView.swift */,
+				AA1000000000000000000041 /* Models */,
+				AA1000000000000000000042 /* Services */,
+				AA1000000000000000000043 /* Utils */,
+				AA1000000000000000000007 /* GoogleService-Info.plist */,
+				321C32C930BFCAD900098EEF /* Assets.xcassets */,
+				321C32CB30BFCAD900098EEF /* Preview Content */,
+			);
+			path = PetAdopt;
+			sourceTree = "<group>";
+		};
+		321C32CB30BFCAD900098EEF /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				321C32CC30BFCAD900098EEF /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000041 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000001 /* AppUser.swift */,
+				AA1000000000000000000002 /* Pet.swift */,
+				AA1000000000000000000003 /* AdoptionRequest.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000042 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000004 /* FirestoreCollection.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AA1000000000000000000043 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				AA1000000000000000000005 /* Theme.swift */,
+				AA1000000000000000000006 /* Validator.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		321C32C130BFCAD800098EEF /* PetAdopt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 321C32D030BFCAD900098EEF /* Build configuration list for PBXNativeTarget "PetAdopt" */;
+			buildPhases = (
+				321C32BE30BFCAD800098EEF /* Sources */,
+				321C32BF30BFCAD800098EEF /* Frameworks */,
+				321C32C030BFCAD800098EEF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PetAdopt;
+			packageProductDependencies = (
+				AA1000000000000000000052 /* FirebaseAuth */,
+				AA1000000000000000000053 /* FirebaseFirestore */,
+			);
+			productName = PetAdopt;
+			productReference = 321C32C230BFCAD800098EEF /* PetAdopt.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		321C32BA30BFCAD800098EEF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1420;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					321C32C130BFCAD800098EEF = {
+						CreatedOnToolsVersion = 14.2;
+					};
+				};
+			};
+			buildConfigurationList = 321C32BD30BFCAD800098EEF /* Build configuration list for PBXProject "PetAdopt" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				Base,
+			);
+			mainGroup = 321C32B930BFCAD800098EEF;
+			packageReferences = (
+				AA1000000000000000000051 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			productRefGroup = 321C32C330BFCAD800098EEF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				321C32C130BFCAD800098EEF /* PetAdopt */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		321C32C030BFCAD800098EEF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				321C32CD30BFCAD900098EEF /* Preview Assets.xcassets in Resources */,
+				321C32CA30BFCAD900098EEF /* Assets.xcassets in Resources */,
+				AA1000000000000000000027 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		321C32BE30BFCAD800098EEF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				321C32C830BFCAD800098EEF /* ContentView.swift in Sources */,
+				321C32C630BFCAD800098EEF /* PetAdoptApp.swift in Sources */,
+				AA1000000000000000000021 /* AppUser.swift in Sources */,
+				AA1000000000000000000022 /* Pet.swift in Sources */,
+				AA1000000000000000000023 /* AdoptionRequest.swift in Sources */,
+				AA1000000000000000000024 /* FirestoreCollection.swift in Sources */,
+				AA1000000000000000000025 /* Theme.swift in Sources */,
+				AA1000000000000000000026 /* Validator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		321C32CE30BFCAD900098EEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		321C32CF30BFCAD900098EEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		321C32D130BFCAD900098EEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PetAdopt/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LennyServino.PetAdopt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		321C32D230BFCAD900098EEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PetAdopt/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LennyServino.PetAdopt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		321C32BD30BFCAD800098EEF /* Build configuration list for PBXProject "PetAdopt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				321C32CE30BFCAD900098EEF /* Debug */,
+				321C32CF30BFCAD900098EEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		321C32D030BFCAD900098EEF /* Build configuration list for PBXNativeTarget "PetAdopt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				321C32D130BFCAD900098EEF /* Debug */,
+				321C32D230BFCAD900098EEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA1000000000000000000051 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 10.24.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA1000000000000000000052 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1000000000000000000051 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		AA1000000000000000000053 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1000000000000000000051 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 321C32BA30BFCAD800098EEF /* Project object */;
+}

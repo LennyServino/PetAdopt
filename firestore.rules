@@ -1,0 +1,66 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para PetAdopt.
+// Publicar en: Firebase Console > Firestore Database > Reglas.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isRescuer() {
+      return signedIn() && userRole() == 'rescuer';
+    }
+
+    // ---------- users ----------
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.role in ['rescuer', 'adopter'];
+      // El usuario edita su perfil, pero no puede cambiar su rol.
+      allow update: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    // ---------- pets ----------
+    match /pets/{petId} {
+      allow read: if signedIn();
+      // Solo los rescatistas publican, y siempre a su nombre.
+      allow create: if isRescuer()
+                    && request.resource.data.rescuerId == request.auth.uid;
+      // El dueño edita todo; un adoptante solo puede tocar `applicants`.
+      allow update: if signedIn() && (
+                      resource.data.rescuerId == request.auth.uid
+                      || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['applicants'])
+                    );
+      allow delete: if signedIn() && resource.data.rescuerId == request.auth.uid;
+    }
+
+    // ---------- adoptionRequests ----------
+    match /adoptionRequests/{requestId} {
+      // Solo las partes involucradas pueden leer la solicitud.
+      allow read: if signedIn()
+                  && (resource.data.adopterId == request.auth.uid
+                      || resource.data.rescuerId == request.auth.uid);
+      allow create: if signedIn()
+                    && userRole() == 'adopter'
+                    && request.resource.data.adopterId == request.auth.uid
+                    && request.resource.data.status == 'pending';
+      // Solo el rescatista aprueba o rechaza.
+      allow update: if signedIn() && resource.data.rescuerId == request.auth.uid;
+      // El adoptante puede cancelar si sigue pendiente; el rescatista al eliminar la mascota.
+      allow delete: if signedIn() && (
+                      (resource.data.adopterId == request.auth.uid && resource.data.status == 'pending')
+                      || resource.data.rescuerId == request.auth.uid
+                    );
+    }
+  }
+}
