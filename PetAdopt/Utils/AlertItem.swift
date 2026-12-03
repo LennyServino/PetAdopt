@@ -1,7 +1,7 @@
 //
 //  AlertItem.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Modelo de alerta que publican los ViewModels y que las vistas
 //  muestran con el modificador `.appAlert(_:)`.
 //

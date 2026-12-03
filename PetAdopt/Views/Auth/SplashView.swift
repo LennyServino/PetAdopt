@@ -1,7 +1,7 @@
 //
 //  SplashView.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Se muestra mientras se comprueba la sesión y se carga el perfil.
 //
 

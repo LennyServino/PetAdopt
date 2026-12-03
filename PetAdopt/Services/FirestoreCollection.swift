@@ -1,7 +1,7 @@
 //
 //  FirestoreCollection.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Nombres de las colecciones de Firestore centralizados en un solo lugar.
 //
 

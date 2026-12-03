@@ -1,7 +1,7 @@
 //
 //  Theme.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Colores y estilos compartidos, basados en el prototipo (tono azul acero).
 //
 

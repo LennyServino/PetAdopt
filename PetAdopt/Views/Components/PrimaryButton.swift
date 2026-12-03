@@ -1,7 +1,7 @@
 //
 //  PrimaryButton.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Botón principal en forma de cápsula. Muestra un spinner mientras
 //  `isLoading` es true y se deshabilita para evitar doble envío.
 //

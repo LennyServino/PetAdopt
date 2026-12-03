@@ -1,7 +1,7 @@
 //
 //  AdoptionRequest.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Solicitud de adopción guardada en la colección `adoptionRequests`.
 //  Relaciona: pets/{petId}, users/{adopterId} y users/{rescuerId}.
 //

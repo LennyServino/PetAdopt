@@ -1,7 +1,7 @@
 //
 //  AuthService.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Encapsula Firebase Auth. Los ViewModels nunca usan `Auth.auth()`
 //  directamente: pasan por este servicio.
 //

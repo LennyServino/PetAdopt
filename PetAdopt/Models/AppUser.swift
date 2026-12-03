@@ -1,7 +1,7 @@
 //
 //  AppUser.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Modelo del perfil de usuario guardado en la colección `users`.
 //  El ID del documento es el mismo UID de Firebase Auth.
 //

@@ -1,7 +1,7 @@
 //
 //  RegisterView.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Registro con selección de rol (Rescatista / Adoptante).
 //
 

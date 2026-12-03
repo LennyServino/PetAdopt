@@ -1,7 +1,7 @@
 //
 //  Pet.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Modelo de mascota guardado en la colección `pets`.
 //  Relación con el rescatista mediante `rescuerId` y con los
 //  adoptantes interesados mediante el array `applicants` (IDs).

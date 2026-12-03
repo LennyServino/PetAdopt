@@ -1,7 +1,7 @@
 //
 //  ErrorMapper.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Convierte los errores de Firebase en mensajes claros en español.
 //
 

@@ -1,7 +1,7 @@
 //
 //  LoginView.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Pantalla de inicio de sesión basada en el prototipo:
 //  encabezado con degradado y tarjeta con el formulario.
 //

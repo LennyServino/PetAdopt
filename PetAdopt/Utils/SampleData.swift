@@ -2,7 +2,7 @@
 //  SampleData.swift
 //  PetAdopt
 //  Created by Lenny Servino on 10/09/1405 AP.
-//  Mascotas de ejemplo para poblar el catálogo durante las pruebas.
+//  Mascotas de ejemplo para poblar el catálogo.
 //  Se publican a nombre del rescatista que pulsa el botón.
 //
 

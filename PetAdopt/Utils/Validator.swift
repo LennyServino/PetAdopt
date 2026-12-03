@@ -1,7 +1,7 @@
 //
 //  Validator.swift
 //  PetAdopt
-//
+//  Created by Lenny Servino on 10/09/1405 AP.
 //  Validaciones reutilizables para los formularios.
 //  Cada función devuelve el mensaje de error o nil si el valor es válido.
 //

@@ -114,8 +114,6 @@ struct ManagementView: View {
         .padding(.vertical, 4)
     }
 
-    // Dividido en partes pequeñas: para evitar errores de compilacion
-
     @ViewBuilder
     private var petRows: some View {
         if viewModel.isLoading && viewModel.pets.isEmpty {
