@@ -86,7 +86,7 @@ Los enums de Swift (`UserRole`, `PetType`, `PetStatus`, `RequestStatus`, …) se
 ## Configuración de Firebase (una sola vez)
 
 1. En [console.firebase.google.com](https://console.firebase.google.com), crea el proyecto y registra una **app iOS** con el bundle ID `LennyServino.PetAdopt`.
-2. Descarga **`GoogleService-Info.plist`** y cópialo en `PetAdopt/PetAdopt/` (el proyecto ya lo referencia).
+2. Descarga **`GoogleService-Info.plist`** y cópialo en `PetAdopt/PetAdopt/` (el proyecto ya lo referencia). Por seguridad, este archivo **no se incluye en el repositorio** (está en `.gitignore`) y se entrega por separado.
 3. **Authentication** → Sign-in method → habilita **Correo electrónico/contraseña**.
 4. **Firestore Database** → crea la base `(default)` en modo producción.
 5. **Firestore → Reglas**: pega el contenido de [`firestore.rules`](firestore.rules) y publica.
